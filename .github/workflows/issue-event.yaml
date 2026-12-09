@@ -9,6 +9,7 @@ jobs:
       - name: Output Issue Details
         run:
           |
-            echo "Issue Number : ${{ github.event.number}}"
-            echo "Issue Title : ${{github.event.title}}"
-            echo "Action : ${{github.event.action}}"
+            echo "Issue Number : ${{ toJSON(github.event.number)}}"
+            echo "Issue Title : ${{toJSON(github.event.title)}}"
+            echo "Action : ${{toJSON(github.event.action)}}"
+            echo "complete object": ${{toJSON(github.event)}}
