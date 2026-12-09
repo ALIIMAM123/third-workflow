@@ -1,0 +1,14 @@
+name: Issue Event
+on:
+  issues:
+    types: [opened,edited,closed]
+jobs:
+  issue-event:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Output Issue Details
+        run:
+          |
+            echo "Issue Number : ${{ github.event.issue.number}}"
+            echo "Issue Title : ${{github.event.issue.title}}"
+            echo "Action : ${{github.event.issue.action}}"
