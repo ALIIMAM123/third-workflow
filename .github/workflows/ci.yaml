@@ -13,8 +13,8 @@ jobs:
       - name : Install Dependencies
         run : npm ci
       - name : Runs ES Lint
-        run : npm lint
-      - name : RUns Test
+        run : npm run lint
+      - name : Runs Test
         run : npm test
       - name : Deploy
-        run : npm build
+        run : npm run build
