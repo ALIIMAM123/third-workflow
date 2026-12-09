@@ -1,6 +1,7 @@
 name: Test Project
 on: [push,workflow_dispatch]
 jobs:
+  #lint job
   lint:
     runs-on: ubuntu-latest
     steps:
@@ -14,15 +15,33 @@ jobs:
         run : npm ci
       - name : Runs ES Lint
         run : npm run lint
+  # Test job
   run-test :
     needs: lint
     runs-on: ubuntu-latest
     steps:
-      - name: Test code
-        run: npm run test
+      - name: Download Code
+        uses: actions/checkout@v3
+      - name: Install Node Js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name : Install Dependencies
+        run : npm ci
+      - name : Runs Test
+        run : npm run test
+   # Build job
   build :
     needs: run-test
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy
-        run: npm run build
+      - name: Download Code
+        uses: actions/checkout@v3
+      - name: Install Node Js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name : Install Dependencies
+        run : npm ci
+      - name : Deploy
+        run : npm run build
