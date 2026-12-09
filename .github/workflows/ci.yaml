@@ -1,7 +1,7 @@
 name: Test Project
 on: [push,workflow_dispatch]
 jobs:
-  lint-test-build:
+  lint:
     runs-on: ubuntu-latest
     steps:
       - name: Download Code
@@ -14,7 +14,15 @@ jobs:
         run : npm ci
       - name : Runs ES Lint
         run : npm run lint
-      - name : Runs Test
-        run : npm test
-      - name : Deploy
-        run : npm run build
+  run-test :
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test code
+        run: npm run test
+  build :
+    needs: run-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy
+        run: npm run build
