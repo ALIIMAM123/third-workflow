@@ -12,4 +12,4 @@ jobs:
             echo "Issue Number : ${{ toJSON(github.event.number)}}"
             echo "Issue Title : ${{toJSON(github.event.title)}}"
             echo "Action : ${{toJSON(github.event.action)}}"
-            echo "complete object": ${{toJSON(github.event)}}
+            echo "complete object: ${{toJSON(github.event)}}"
